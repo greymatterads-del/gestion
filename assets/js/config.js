@@ -7,7 +7,7 @@
 // const API_URL = 'http://localhost:3000/api';
 
 // PRODUCCIÓN (Railway)
-const API_URL = 'https://server-production-6fa6.up.railway.app/api';
+const API_URL = 'server-production-e905.up.railway.app/api';
 
 // Obtener token del localStorage
 function getToken() {
@@ -85,3 +85,4 @@ function logout() {
   localStorage.removeItem('usuario');
   window.location.href = 'index.html';
 }
+
