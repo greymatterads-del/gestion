@@ -1,13 +1,21 @@
 /**
  * CONFIGURACIÓN GLOBAL
- * Cambiar API_URL según donde despliegues
+ * Detecta automáticamente el ambiente
  */
 
-// DESARROLLO (localhost)
-// const API_URL = 'http://localhost:3000/api';
+// Detectar URL del API basada en el ambiente
+let API_URL;
 
-// PRODUCCIÓN (Railway)
-const API_URL = 'https://server-production-e905.up.railway.app/api';
+if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+  // DESARROLLO (localhost)
+  API_URL = 'http://localhost:3000/api';
+} else {
+  // PRODUCCIÓN (Railway)
+  API_URL = 'https://server-production-e905.up.railway.app/api';
+}
+
+// Para debugging (ver en consola)
+console.log('🌐 API URL:', API_URL);
 
 // Obtener token del localStorage
 function getToken() {
@@ -85,5 +93,3 @@ function logout() {
   localStorage.removeItem('usuario');
   window.location.href = 'index.html';
 }
-
-
