@@ -431,12 +431,45 @@ textarea:focus {
   padding: 40px;
   border-radius: 12px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-  width: 90%;
-  max-width: 600px;
+  width: 95%;
+  max-width: 1400px;
   max-height: 90vh;
   overflow-y: auto;
   animation: slideUp 0.3s;
   border: 1px solid rgba(0, 102, 204, 0.1);
+}
+
+/* Modal especial para gestión de stock - aún más grande */
+#modalGestionarStock .modal-content {
+  max-width: 1400px;
+  width: 95%;
+  padding: 30px;
+}
+
+#modalGestionarStock table {
+  font-size: 13px;
+}
+
+#modalGestionarStock td,
+#modalGestionarStock th {
+  padding: 10px 8px;
+}
+
+/* Inputs inline en tabla */
+.input-stock {
+  width: 70px;
+  padding: 6px 8px;
+  border: 2px solid #0066cc;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.input-stock:focus {
+  outline: none;
+  border-color: #004499;
+  box-shadow: 0 0 5px rgba(0, 102, 204, 0.5);
 }
 
 @keyframes slideUp {
@@ -489,7 +522,6 @@ textarea:focus {
   border-top: 1px solid var(--color-border);
 }
 
-/* ===== TABLAS ===== */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -497,27 +529,45 @@ table {
   box-shadow: var(--shadow-sm);
   border-radius: 8px;
   overflow: hidden;
+  font-size: 14px;
 }
 
 thead {
-  background-color: var(--color-light);
+  background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
   font-weight: 600;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 th {
-  padding: 15px;
+  padding: 12px 10px;
   text-align: left;
-  color: var(--color-dark);
-  border-bottom: 2px solid var(--color-border);
+  color: white;
+  border-bottom: none;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 td {
-  padding: 15px;
-  border-bottom: 1px solid var(--color-border);
+  padding: 10px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
 }
 
 tbody tr:hover {
   background-color: #f0f9ff;
+  box-shadow: inset 0 0 5px rgba(0, 102, 204, 0.1);
+}
+
+tbody tr:hover td {
+  color: #003366;
 }
 
 /* ===== TARJETAS ===== */

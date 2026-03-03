@@ -806,23 +806,31 @@ async function abrirModalGestionarStock() {
         : '<span class="stock-ok">OK</span>';
 
       const botonesHTML = `
-        <div style="display: flex; gap: 6px;">
-          <button class="btn btn-sm btn-primary" onclick="abrirEditarStockModal('${p.id}', '${p.nombre}', ${p.stock_actual}, ${p.stock_minimo}, ${p.costo}, ${p.precio_venta})" style="flex: 1; min-width: 50px; font-size: 11px; padding: 6px;">EDITAR</button>
-          <button class="btn btn-sm btn-danger" onclick="eliminarProductoConfirm('${p.id}', '${p.nombre}')" style="flex: 1; min-width: 50px; font-size: 11px; padding: 6px;">ELIMINAR</button>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <button class="btn btn-sm btn-success" onclick="guardarStockDirecto('${p.id}', this)" style="flex: 1; min-width: 60px; font-size: 11px; padding: 6px;">✓ GUARDAR</button>
+          <button class="btn btn-sm btn-danger" onclick="eliminarProductoConfirm('${p.id}', '${p.nombre}')" style="flex: 1; min-width: 60px; font-size: 11px; padding: 6px;">✕ ELIMINAR</button>
         </div>
       `;
 
       const fila = document.createElement('tr');
       fila.innerHTML = `
-        <td>${p.nombre}</td>
-        <td><strong>${p.stock_actual}</strong></td>
-        <td>${p.stock_minimo}</td>
+        <td><strong>${p.nombre}</strong></td>
+        <td><input type="number" class="input-stock stock-actual" value="${p.stock_actual}" data-id="${p.id}" min="0"></td>
+        <td><input type="number" class="input-stock stock-minimo" value="${p.stock_minimo}" data-id="${p.id}" min="0"></td>
         <td>${formatoMoneda(p.costo)}</td>
         <td>${formatoMoneda(p.precio_venta)}</td>
-        <td>${formatoMoneda(valorInventario)}</td>
+        <td id="valor-${p.id}">${formatoMoneda(valorInventario)}</td>
         <td>${stockEstado}</td>
-        <td style="min-width: 130px;">${botonesHTML}</td>
+        <td style="min-width: 150px;">${botonesHTML}</td>
       `;
+      
+      // Agregar event listener para actualizar el valor del inventario en tiempo real
+      const inputStock = fila.querySelector('.stock-actual');
+      inputStock.addEventListener('change', () => {
+        const nuevoValor = parseInt(inputStock.value || 0) * p.costo;
+        document.getElementById(`valor-${p.id}`).textContent = formatoMoneda(nuevoValor);
+      });
+      
       tbody.appendChild(fila);
     });
 
@@ -833,6 +841,39 @@ async function abrirModalGestionarStock() {
     abrirModal('modalGestionarStock');
   } catch (error) {
     mostrarNotificacion(error.message, 'error');
+  }
+}
+
+// Guardar cambios de stock directamente
+async function guardarStockDirecto(productoId, boton) {
+  try {
+    const fila = boton.closest('tr');
+    const stockActual = parseInt(fila.querySelector('.stock-actual').value);
+    const stockMinimo = parseInt(fila.querySelector('.stock-minimo').value);
+
+    if (isNaN(stockActual) || isNaN(stockMinimo)) {
+      mostrarNotificacion('⚠️ Por favor completa todos los campos', 'warning');
+      return;
+    }
+
+    boton.disabled = true;
+    boton.textContent = '⏳ Guardando...';
+
+    await fetchAPI(`/productos/${productoId}`, 'PUT', {
+      stock_actual: stockActual,
+      stock_minimo: stockMinimo
+    });
+
+    mostrarNotificacion('✅ Stock actualizado correctamente', 'success');
+    boton.textContent = '✓ GUARDAR';
+    boton.disabled = false;
+    
+    // Recargar la tabla después de guardar
+    abrirModalGestionarStock();
+  } catch (error) {
+    mostrarNotificacion(error.message, 'error');
+    boton.textContent = '✓ GUARDAR';
+    boton.disabled = false;
   }
 }
 
